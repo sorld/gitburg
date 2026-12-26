@@ -3,48 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Gitburg • A city built from commits</title>
+  <title>Gitburg · Repository atlas</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <div class="brand">
-      <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
-        <path d="M2 32V16l8-5v17l5 3V7l8-5v33l5-3V16l9-5v21l-16 9z" fill="#74e7ff"/>
-      </svg>Gitburg
-    </div>
-    <strong id="project"></strong>
-    <span id="demo">DEMO</span>
-    <button id="info" title="How it works">Guide</button>
-    <button id="save">Save PNG</button>
+    <div class="brand"><svg viewBox="0 0 34 32" width="32" height="32" aria-hidden="true">
+      <path d="M1 22V10l8-4v16l4 2V4l8-4v24l4-2V11l8-4v15l-16 9z" fill="currentColor"/>
+    </svg>Gitburg</div>
+    <strong id="project"></strong><small id="demo">Demo</small>
+    <button id="info">Guide</button>
+    <button id="save"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Save PNG</button>
   </header>
   <main>
-    <canvas id="city" tabindex="0" aria-label="Interactive city. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
-    <div class="metrics"><b id="buildings"></b><span>buildings</span><b id="changes"></b><span>commits</span></div>
+    <canvas id="city" tabindex="0" aria-label="Interactive city. Drag to rotate and tilt, shift-drag to pan, scroll to zoom."></canvas>
+    <div class="metrics"><div><b id="buildings"></b> buildings</div><div><b id="changes"></b> commits</div></div>
     <div id="legend" aria-label="Highlight by language"></div>
     <div class="tools">
-      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
-      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
-      <button id="reset" title="Reset view" aria-label="Reset view">↺</button>
+      <button id="night" title="Toggle day and night" aria-label="Night lighting" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M20.7 14a8.9 8.9 0 0 1-10.8-11 9.1 9.1 0 1 0 10.8 11z"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M3 10h14m-7-7v14"/></svg></button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+      <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button>
     </div>
     <div id="tip" hidden><b id="file"></b><span id="edits"></span></div>
-    <div class="hint">Drag to rotate · Tap a building to inspect</div>
+    <div class="hint">Drag to orbit · Shift + drag to pan</div>
   </main>
   <footer>
-    <button id="play" aria-label="Play history">▶</button>
+    <button id="play" aria-label="Play history"><svg viewBox="0 0 20 20"><path d="M6 3l11 7-11 7z"/></svg><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
     <div class="timeline">
-      <div><time id="from"></time><span id="step"></span><time id="to"></time></div>
+      <div id="hist" aria-hidden="true"></div>
       <input id="range" type="range" min="1" value="1" aria-label="Commit number">
+      <div class="dates"><time id="from"></time><time id="to"></time></div>
     </div>
-    <time id="current"></time>
+    <div class="position"><time id="current"></time><span id="step"></span></div>
   </footer>
   <dialog>
     <form method="dialog"><button>Close</button></form>
     <h2>Read your city</h2>
-    <p>Each building is one file path. Its height grows each time a commit touches it. Color shows the file type. Use the legend to focus on one group.</p>
+    <p>One building represents one file path. Its height grows each time a commit touches it. Roof colors and facade details show file groups. Click a group to focus on it.</p>
     <p id="coverage"></p>
-    <p>Scrub the timeline to replay the history. Drag to turn the city or use the arrow keys on the canvas. Use + and - to zoom.</p>
+    <p>Drag to orbit or tilt the city. Hold Shift while dragging to pan. Use the wheel or + and - to zoom. Arrow keys move the camera when the map is focused. Tap or hover over a building to inspect it.</p>
+    <p>Play the history or scrub the timeline. Each bar counts touches to the displayed paths in that section of history. Parks, roads and bridges are scenery.</p>
     <h3>Map a local repository</h3>
     <code>python3 gitburg.py /path/to/repo --anonymous</code>
     <p>Run this from the Gitburg folder. Open the generated HTML offline. Omit the last flag to keep path names.</p>

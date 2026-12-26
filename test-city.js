@@ -38,3 +38,22 @@ test('Camera fit keeps buildings visible even in a tiny repository', () => {
     }
   }
 });
+
+test('Piers and parks never take a file, even near a square boundary', () => {
+  for (let n=1;n<=196;n++) {
+    const data={files:Array(n).fill('a.md'),commits:[['d', ...Array(n).keys()]]};
+    const layout=city.plan(data);
+    assert.equal(layout.lots.length,n);
+    assert.equal(layout.lots.filter(c=>c.pier).length,0);
+    assert.equal(layout.cells.filter(c=>c.pier).length,layout.bridges.length*2);
+    assert.deepEqual(layout.lots.map(c=>c.id).sort((a,b)=>a-b), [...Array(n).keys()]);
+    assert.ok(layout.heightOf(1)<layout.heightOf(2));
+  }
+});
+
+test('Time of day changes only the colors, leaving the same picking geometry', () => {
+  const d=city.demo(), layout=city.plan(d), hits=city.counts(d,97);
+  const ctx=new Proxy({}, {get: () => () => ({addColorStop(){}})});
+  const draw=night=>city.draw(ctx,900,520,layout,hits,{angle:3.58,pitch:.7,night});
+  assert.deepEqual(draw(true),draw(false));
+});
