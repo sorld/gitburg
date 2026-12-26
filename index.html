@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Gitburg • A city built from commits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+        <path d="M2 32V16l8-5v17l5 3V7l8-5v33l5-3V16l9-5v21l-16 9z" fill="#74e7ff"/>
+      </svg>Gitburg
+    </div>
+    <strong id="project"></strong>
+    <span id="demo">DEMO</span>
+    <button id="info" title="How it works">Guide</button>
+    <button id="save">Save PNG</button>
+  </header>
+  <main>
+    <canvas id="city" tabindex="0" aria-label="Interactive city. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+    <div class="metrics"><b id="buildings"></b><span>buildings</span><b id="changes"></b><span>commits</span></div>
+    <div id="legend" aria-label="Highlight by language"></div>
+    <div class="tools">
+      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="reset" title="Reset view" aria-label="Reset view">↺</button>
+    </div>
+    <div id="tip" hidden><b id="file"></b><span id="edits"></span></div>
+    <div class="hint">Drag to rotate · Tap a building to inspect</div>
+  </main>
+  <footer>
+    <button id="play" aria-label="Play history">▶</button>
+    <div class="timeline">
+      <div><time id="from"></time><span id="step"></span><time id="to"></time></div>
+      <input id="range" type="range" min="1" value="1" aria-label="Commit number">
+    </div>
+    <time id="current"></time>
+  </footer>
+  <dialog>
+    <form method="dialog"><button>Close</button></form>
+    <h2>Read your city</h2>
+    <p>Each building is one file path. Its height grows each time a commit touches it. Color shows the file type. Use the legend to focus on one group.</p>
+    <p id="coverage"></p>
+    <p>Scrub the timeline to replay the history. Drag to turn the city or use the arrow keys on the canvas. Use + and - to zoom.</p>
+    <h3>Map a local repository</h3>
+    <code>python3 gitburg.py /path/to/repo --anonymous</code>
+    <p>Run this from the Gitburg folder. Open the generated HTML offline. Omit the last flag to keep path names.</p>
+  </dialog>
+  <script type="application/json" id="dataset">null</script>
+  <script src="city.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

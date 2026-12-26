@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+gitburg-report*.html
+.DS_Store
+.vscode/
+.idea/
